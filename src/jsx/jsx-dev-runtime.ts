@@ -14,6 +14,13 @@ export function jsxDEV(
   props: Record<string, unknown>,
   key?: string
 ): JSXNode {
+  if (key === undefined && props && 'key' in props) {
+    // A manually called jsx() may pass `key` in props; treat it as the
+    // reconciliation key (as `jsx()` in base.ts does), not as an attribute.
+    key = props.key as string | undefined
+    props = { ...props }
+    delete props.key
+  }
   let node: JSXNode
   if (!props || !('children' in props)) {
     node = jsxFn(tag, props, [])

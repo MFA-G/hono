@@ -30,6 +30,7 @@ import {
 } from '../hooks'
 import type { NodeObject } from './render'
 import { build, buildNode } from './render'
+import { jsxDEV as jsxDEVForDom } from './jsx-dev-runtime'
 
 describe('Common', () => {
   ;[createElement, createElementForDom].forEach((createElement) => {
@@ -80,6 +81,13 @@ describe('Common', () => {
         expect(element).toEqual(expect.objectContaining({ tag: 'div', props: {} }))
       })
     })
+  })
+
+  it('jsxDEV extracts a key passed in props', () => {
+    const element = jsxDEVForDom('div', { id: 'app', key: 'key' })
+    expect(element).toEqual(
+      expect.objectContaining({ tag: 'div', props: { id: 'app' }, key: 'key' })
+    )
   })
 })
 

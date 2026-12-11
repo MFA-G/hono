@@ -26,6 +26,10 @@ export const jsxAttr = (
   if (!isValidAttributeName(key)) {
     return raw('')
   }
+  // `key` (like `ref`) is a JSX-only prop, never a rendered attribute
+  if (key === 'key' || key === 'ref') {
+    return raw('')
+  }
   if (typeof v === 'object' && v !== null && (v as unknown as SignalLike)[SIGNAL]) {
     return jsxAttr(key, (v as unknown as SignalLike<string>).value)
   }

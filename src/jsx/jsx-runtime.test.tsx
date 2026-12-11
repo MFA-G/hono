@@ -6,7 +6,7 @@ import { Hono } from '../hono'
 import { HtmlEscapedCallbackPhase } from '../utils/html'
 import type { HtmlEscapedCallback } from '../utils/html'
 import { PERMALINK } from './constants'
-import { jsxAttr, jsxTemplate } from './jsx-runtime'
+import { jsx, jsxAttr, jsxTemplate } from './jsx-runtime'
 import { renderToReadableStream } from './streaming'
 
 describe('jsx-runtime', () => {
@@ -53,6 +53,18 @@ describe('jsx-runtime', () => {
   it('Should render nothing for a ref in jsxAttr()', () => {
     expect(String(jsxAttr('ref', { current: null } as never))).toBe('')
     expect(String(jsxAttr('ref', (() => {}) as never))).toBe('')
+    expect(String(jsxAttr('ref', 'x'))).toBe('')
+  })
+
+  it('Should render nothing for a key in jsxAttr()', () => {
+    expect(String(jsxAttr('key', 'k'))).toBe('')
+  })
+
+  it('Should not render a key passed in props as an attribute', () => {
+    const node = jsx('div', { key: 'k', children: 'x' })
+    expect(node.key).toBe('k')
+    expect(node.props).not.toHaveProperty('key')
+    expect(String(node)).toBe('<div>x</div>')
   })
 
   it('Should render nothing for a null style object in jsxAttr()', () => {

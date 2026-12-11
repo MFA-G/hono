@@ -182,8 +182,8 @@ export const attributeToBuffer = (
   v: unknown,
   tag?: string
 ): void => {
-  // refs only make sense in the DOM
-  if (key === 'ref' || v === null || v === undefined) {
+  // `ref` and `key` are JSX-only props and must not be rendered as attributes
+  if (key === 'ref' || key === 'key' || v === null || v === undefined) {
     return
   }
   if (typeof v === 'boolean' && booleanAttributes.has(key)) {
