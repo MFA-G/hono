@@ -109,6 +109,11 @@ const decodeURIWithPreservedPercent: Decoder = (value) =>
 export const getPath = (request: Request): string => {
   const url = request.url
   const start = url.charCodeAt(0) === 47 ? 0 : url.indexOf('/', url.indexOf(':') + 4)
+  // No '/' after the authority (e.g. `http://example.com` or `http://example.com?query`):
+  // the path is the root. Slicing from -1 would return the last character instead.
+  if (start === -1) {
+    return '/'
+  }
   let i = start
   for (; i < url.length; i++) {
     const charCode = url.charCodeAt(i)

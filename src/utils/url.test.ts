@@ -114,6 +114,19 @@ describe('url', () => {
       expect(path).toBe('/hello/hey')
     })
 
+    it.each([
+      ['http://example.com', '/'],
+      ['https://example.com', '/'],
+      ['http://example.com:8080', '/'],
+      ['http://example.com?name=foo', '/'],
+      ['http://example.com#section', '/'],
+    ])('getPath - no path slash in %s', (url, expected) => {
+      // A Request object would normalize the URL to have a trailing slash,
+      // so use a plain object like the schemeless cases above.
+      expect(getPath({ url } as Request)).toBe(expected)
+      expect(getPathNoStrict({ url } as Request)).toBe(expected)
+    })
+
     it('getPath - with trailing slash', () => {
       let path = getPath(new Request('https://example.com/hello/'))
       expect(path).toBe('/hello/')
